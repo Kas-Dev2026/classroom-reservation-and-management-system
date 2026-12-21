@@ -1,37 +1,46 @@
-// Shared entry point maintained by the team leader.
+// Nejat — login form and role based navigation.
+selectedRole = '';
+
 roleButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-        selectedRole = button.dataset.role;
-        message.textContent = "You selected: " + selectedRole;
-        message.style.color = "green";
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', function() {
+        selectedRole = button.dataset.role || '';
         roleButtons.forEach(function(otherButton) {
-            otherButton.classList.remove("selected");
+            const isSelected = otherButton === button;
+            otherButton.classList.toggle('selected', isSelected);
+            otherButton.setAttribute('aria-pressed', String(isSelected));
         });
-        button.classList.add("selected");
+        message.textContent = 'Selected role: ' + selectedRole;
+        message.style.color = '#16794b';
     });
 });
 
-loginForm.addEventListener("submit", function(event) {
+loginForm.addEventListener('submit', function(event) {
     event.preventDefault();
-    if (!selectedRole) {
-        message.textContent = "Please select your role first.";
-        message.style.color = "red";
-        return;
-    }
     const userId = userIdInput.value.trim();
     const fullName = fullNameInput.value.trim();
-    if (!userId || !fullName) {
-        message.textContent = "Please enter your User ID and Full Name.";
-        message.style.color = "red";
+    const destinations = {
+        Student: 'am.html',
+        'Class Representative': 'abd.html',
+        Instructor: 'kas.html',
+        'Classroom Coordinator': 'nej.html'
+    };
+    const destination = destinations[selectedRole];
+
+    if (!destination) {
+        message.textContent = 'Select a role before continuing.';
+        message.style.color = '#b42318';
+        roleButtons[0].focus();
         return;
     }
-    const routes = {
-        "Student": "am.html",
-        "Class Representative": "abd.html",
-        "Classroom Coordinator": "nej.html",
-        "Instructor": "kas.html"
-    };
-    const destination = routes[selectedRole];
-    const params = new URLSearchParams({ role: selectedRole, id: userId, name: fullName });
-    window.location.href = destination + "?" + params.toString();
+    if (!userId || !fullName) {
+        message.textContent = 'Enter both your User ID and full name to continue.';
+        message.style.color = '#b42318';
+        return;
+    }
+
+    const query = new URLSearchParams({ role: selectedRole, id: userId, name: fullName });
+    message.textContent = 'Opening your ' + selectedRole + ' dashboard…';
+    message.style.color = '#3447a5';
+    window.location.assign(destination + '?' + query.toString());
 });
