@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRMS - Login</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="shared.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body data-member="index">
+  <header>
+    <h1>CRMS</h1>
+    <p>Classroom Reservation and Management System</p>
+  </header>
+  <main class="container">
+    <section class="welcome-section" id="welcomeSection" aria-labelledby="loginHeading">
+      <h2 id="loginHeading">Welcome to CRMS</h2>
+      <p>Select your role and enter your details to continue.</p>
+      <div class="role-container" aria-label="Choose your role">
+        <button type="button" class="role-button" data-role="Student" aria-pressed="false">Student</button>
+        <button type="button" class="role-button" data-role="Class Representative" aria-pressed="false">Class Representative</button>
+        <button type="button" class="role-button" data-role="Instructor" aria-pressed="false">Instructor</button>
+        <button type="button" class="role-button" data-role="Classroom Coordinator" aria-pressed="false">Classroom Coordinator</button>
+      </div>
+      <p id="message" role="status" aria-live="polite">Please select your role.</p>
+      <form id="loginForm">
+        <label for="userId">User ID</label>
+        <input id="userId" name="userId" type="text" autocomplete="username" placeholder="Enter your ID" required>
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Enter your full name" required>
+        <button id="continueButton" type="submit">Continue</button>
+      </form>
+    </section>
+  </main>
+  <footer><p>CRMS &copy; 2026</p></footer>
+</body>
+</html>
