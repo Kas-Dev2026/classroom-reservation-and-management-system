@@ -8,7 +8,7 @@ A frontend-only classroom reservation and management system built as a team proj
 - Kasahun — Team leader; instructor dashboard
 - Nejat — Login and role selection
 - Ametellah — Student dashboard
-- Abdella — Class representative dashboard
+- Abdella — Class Representative Dashboard
 
 ## Technology
 
